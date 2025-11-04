@@ -1,0 +1,37 @@
+{% extends 'psychiatrist/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/myapp/viewschedule_post/#book">
+{% csrf_token %}
+    <table class=" pull-left">
+    <tr>
+        <td> From date</td>
+          <td><input type="date" name="fromdate" class="form-control" required id="textfield" /></td>
+        <td>To date</td>
+      <td><input type="date" name="todate" class="form-control" required  id="textfield" /></td>
+      <td><input type="submit" name="button" id="button" value="search" class="btn btn-success"/></td>
+    </tr>
+  </table>
+    <table class="table table-bordered">
+    <tr>
+      <td>Sl</td>
+      <td>Date</td>
+
+      <td>From time</td>
+      <td>To time</td>
+      <td>Action</td>
+    </tr>
+      {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.date }}</td>
+
+      <td>{{ i.from_time }}</td>
+      <td>{{ i.to_time }}</td>
+      <td><a href="/myapp/editschedule/{{ i.id }}#book"><p class="fa fa-edit"></p></a>
+      <a href="/myapp/deleteshedule/{{ i.id }}#abc"><p class="fa fa-trash"></p></a>
+      <a href="/myapp/viewappoinment/{{ i.id }}#book"class="btn btn-info btn-sm m-3">Appoinment</a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+{% endblock %}

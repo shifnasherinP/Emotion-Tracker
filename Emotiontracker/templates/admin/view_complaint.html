@@ -1,0 +1,49 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/myapp/viewcomplaint_post/">
+{% csrf_token %}
+  <table class="table table-bordered">
+    <tr>
+        <td> <p>From date</p>
+          <input class="form-control" type="date" name="fromdate" id="textfield" /></td></td>
+        <td><p>To date</p>
+      <input class="form-control" type="date" name="todate" id="textfield" /></td>
+      <td><input class="form-control"  class="form-control" type="submit" name="button" class="btn btn-success" id="button" value="search" /></td>
+    </tr>
+  </table>
+  <table class="table table-bordered">
+    <tr style="background-color:#0568C1">
+
+      <th>SL</th>
+      <th>Date</th>
+      <th>Complaint</th>
+      <th>Status</th>
+      <th>Reply</th>
+      <th>Student</th>
+    </tr>
+    <tr> {% for d in data %}
+      <th>{{ forloop.counter }}</th>
+         <td>{{ d.date }}&nbsp;</td>
+         <td>{{ d.complaint }}</td>
+        <td>{{ d.status }}</td>
+        {% if d.replay == "pending" %}
+        <td><a href="/myapp/sendreply/{{ d.id }}" class="btn btn-outline-success">reply</a></td>
+        {% else %}
+        <td>{{ d.replay }}</td>
+        {% endif %}
+      <td>{{d.PARENT.studentname }}</td>
+
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" onsubmit="return validateEmail();"  action="/myapp/addstaff_post/" enctype="multipart/form-data">
+    {% csrf_token %}
+<table class="table table-bordered">
+    <tr>
+      <td>Name</td>
+      <td><label for="textfield"></label>
+      <input class="form-control" type="text" name="textfield" id="textfield" required/></td>
+    </tr>
+    
+    <tr>
+      <td>Gender</td>
+      <td><p>
+        <label class="form-check-label">
+          <input class="form-check-input" type="radio" checked name="RadioGroup1" value="male" id="RadioGroup1_0" />
+          male</label>&nbsp;&nbsp;&nbsp;&nbsp;
+
+        <label>
+          <input class="form-check-input" type="radio" name="RadioGroup1" value="female" id="RadioGroup1_1" />
+          female</label>&nbsp;&nbsp;&nbsp;&nbsp;
+
+          <label>
+          <input class="form-check-input" type="radio" name="RadioGroup1" value="others" id="RadioGroup1_1" />
+          Others</label>&nbsp;&nbsp;&nbsp;&nbsp;
+        <br />
+      </p></td>
+    </tr>
+    <tr>
+      <td>DOB</td>
+      <td><label for="textfield3"></label>
+      <input class="form-control" type="date" name="textfield3" id="textfield3" required/></td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td><label for="textfield4"></label>
+      <input class="form-control" type="email" name="textfield4" id="textfield4" required/></td>
+    </tr>
+    <tr>
+      <td>Phone</td>
+      <td><label for="textfield5"></label>
+      <input class="form-control" type="text" name="textfield5" pattern="[6789][0-9]{9}" id="textfield5" required/></td>
+    </tr>
+    <tr>
+      <td>Qualification</td>
+      <td><label for="textfield6"></label>
+      <input class="form-control" type="text" name="textfield6" id="textfield6" required/></td>
+    </tr>
+    <tr>
+      <td>Place</td>
+      <td><label for="textfield2"></label>
+      <input class="form-control" type="text" name="textfield2" id="textfield2" required/></td>
+    </tr>
+    <tr>
+      <td>Post</td>
+      <td><label for="textfield7"></label>
+      <input class="form-control" type="text" name="textfield7" id="textfield7" required/></td>
+    </tr>
+    <tr>
+      <td>Pin</td>
+      <td><label for="textfield8"></label>
+      <input class="form-control" type="text" name="textfield8" pattern="[0-9]{6}" id="textfield8" required/></td>
+    </tr>
+    <tr>
+      <td>District</td>
+         <td><select required="" class="form-control" name="textfield9">
+            <option value="">--Select--</option>
+          <option value="Thiruvananthapuram">Thiruvanathapuram</option>
+          <option value="Kollam">Kollam</option>
+          <option value="Pathanamthitta">Pathanamthitta</option>
+          <option value="Alappuzha">Alappuzha</option>
+            <option value="Kottayam">Kottayam</option>
+          <option value="Idukki">Idukki</option>
+          <option value="Ernakulam">Ernakulam</option>
+          <option value="Thrissur">Thrissur</option>
+          <option value="Palakkad">Palakkad</option>
+          <option value="Malappuram">Malappuram</option>
+          <option value="Kozhikkod">Kozhikkod</option>
+          <option value="Wayanad">Wayanad</option>
+          <option value="Kannur">Kannur</option>
+          <option value="Kasargod">Kasargod</option>
+        </select></td>
+{#      <input class="form-control" type="text" name="textfield9" id="textfield9" required/></td>#}
+    </tr>
+    <tr>
+      <td>State</td>
+         <td><select required="" class="form-control" name="textfield10">
+        <option value="">--Select--</option>
+        <option value="Kerala">Kerala</option>
+          <option value="Tamilnadu">Tamilnadu</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Goa">Goa</option>
+          <option value="Andrapradesh">Andra pradesh</option>
+          <option value="Telungana">Telungana</option>
+          <option value="Madhyapradesh">Madhya pradesh</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Orissa">Orissa</option>
+          <option value="chhattisgarh">chhattisgarh</option>
+          <option value="Jharkhand">Jharkhand</option>
+          <option value="West Bengal">West Bengal</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Bihar">Bihar</option>
+          <option value="Sikkim">Sikkim</option>
+          <option value="Meghalaya">Meghalaya</option>
+          <option value="Tripura">Tripura</option>
+          <option value="Assam">Assam</option>
+          <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+          <option value="Nagaland">Nagaland</option>
+          <option value="Manipur">Manipur</option>
+          <option value="Mizoram">Mizoram</option>
+          <option value="Uttarakhand">Uttarakhand</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Hariyana">Hariyana</option>
+          <option value="Himachal Pradesh">Himachal Pradesh</option>
+          <option value="Karanataka">Karanataka</option>
+          <option value="Jammu&Kashmir">Jammu&Kashmir</option>
+        </select></td>
+{#      <input class="form-control" type="text" name="textfield10" id="textfield10" required/></td>#}
+    </tr>
+    <tr>
+      <td>Proof</td>
+      <td><input class="form-control" type="file" name="imageField2" id="imageField2" src="../../shifna/img" required/></td>
+    </tr>
+    <tr>
+      <td>Photo</td>
+      <td><input class="form-control" type="file" name="imageField" id="imageField" src="../../shifna/img" required/></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><input type="submit" name="button" id="button" class="btn btn-outline-success" value="Register" required/></td>
+    </tr>
+  </table>
+</form>
+
+<script>
+    function validateEmail() {
+        var email = document.getElementById("textfield4").value;
+        if (!email.endsWith(".com")) {
+            alert("Email must end with '.com'");
+            return false;  // Prevent form submission
+        }
+        return true;  // Allow form submission
+    }
+</script>
+</body>
+{% endblock %}
+</html>

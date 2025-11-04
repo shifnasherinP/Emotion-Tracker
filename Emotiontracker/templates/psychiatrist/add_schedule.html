@@ -1,0 +1,33 @@
+{% extends 'psychiatrist/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/myapp/addschedule_post/">
+    {% csrf_token %}
+
+    <table class="table table-bordered">
+  <tr>
+    <td>Date</td>
+    <td>
+
+      <input type="date" name="textfield3" class="form-control" required id="textfield3" />
+    </td>
+  </tr>
+  <tr>
+    <td>From time</td>
+    <td>
+      <input type="time" name="textfield2" class="form-control" required id="textfield2" />
+    </td>
+  </tr>
+  <tr>
+    <td>To time</td>
+    <td>
+
+      <input type="time" name="textfield" class="form-control" required id="textfield" />
+    </td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+    <td><input type="submit" name="button" id="button" value="Submit" class="btn btn-success" /></td>
+  </tr>
+</table>
+    </form>
+{% endblock %}

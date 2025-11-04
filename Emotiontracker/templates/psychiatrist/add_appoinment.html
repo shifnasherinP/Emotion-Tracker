@@ -1,0 +1,22 @@
+{% extends 'psychiatrist/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/myapp/addappoinment_post/">
+    {% csrf_token %}
+    <table class="table table-bordered">
+    <tr>
+      <td>Date</td>
+      <td><label for="textfield"></label>
+      <input type="date" name="textfield" id="textfield" /></td>
+    </tr>
+    <tr>
+      <td>Status</td>
+      <td><label for="textfield4"></label>
+      <input type="text" name="textfield4" id="textfield4" /></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><input type="submit" name="button" id="button" value="Submit" /></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

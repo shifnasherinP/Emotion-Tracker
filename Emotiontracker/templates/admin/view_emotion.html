@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" action="/myapp/viewemotion_post/">
+{% csrf_token %}
+   <table class="table table-bordered">
+    <tr>
+        <td> <p>From date</p>
+          <input class="form-control" type="date" name="fromdate" id="textfield" /></td></td>
+        <td><p>To date</p>
+      <input class="form-control" type="date" name="todate" id="textfield" /></td>
+      <td><input class="form-control" class="form-control" type="submit" name="button" id="button" value="search" /></td>
+    </tr>
+  </table>
+  <table class="table table-bordered">
+    <tr>
+      <td>SL</td>
+      <td>Student</td>
+      <td>Date</td>
+      <td>Emotion</td>
+    </tr>
+      {% for s in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ s.PARENT.studentname }}</td>
+      <td>{{ s.date }}</td>
+      <td>{{ s.emotion }}</td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<form id="form1" name="form1" method="post" enctype="multipart/form-data" action="/myapp/edit_staff_post/">
+    {% csrf_token %}
+   <table class="table table-bordered">
+      <input class="form-control" type="hidden" name="id" value="{{ data.id }}">
+    <tr>
+      <td>Name</td>
+      <td><label for="textfield"></label>
+      <input class="form-control" type="text" name="textfield" id="textfield" value="{{ data.name }}" required/></td>
+    </tr>
+    
+    <tr>
+      <td>Gender</td>
+        <td><p>
+        <label class="form-check-label">
+          <input class="form-check-input" {% if data.gender == "male" %}checked{% endif %} type="radio" name="RadioGroup1" value="male" id="RadioGroup1_0" />
+          male</label>&nbsp;&nbsp;&nbsp;&nbsp;
+
+        <label>
+          <input class="form-check-input" {% if data.gender == "female" %}checked{% endif %} type="radio" name="RadioGroup1" value="female" id="RadioGroup1_1" />
+          female</label>&nbsp;&nbsp;&nbsp;&nbsp;
+
+            <label>
+          <input class="form-check-input" {% if data.gender == "other" %}checked{% endif %} type="radio" name="RadioGroup1" value="other" id="RadioGroup1_1" />
+          Other</label>&nbsp;&nbsp;&nbsp;&nbsp;
+        <br />
+      </p></td>
+    </tr>
+    <tr>
+      <td>DOB</td>
+      <td><label for="textfield3"></label>
+      <input class="form-control" type="date" name="textfield3" id="textfield3" value="{{ data.dob | date:'Y-m-d' }}" required/></td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td><label for="textfield4"></label>
+      <input class="form-control" type="text" name="textfield4" id="textfield4" value="{{ data.email }}" required/></td>
+    </tr>
+    <tr>
+      <td>Phone</td>
+      <td><label for="textfield5"></label>
+      <input class="form-control" type="text" name="textfield5" id="textfield5" value="{{ data.phone }}" required/></td>
+    </tr>
+
+    <tr>
+      <td>Qualification</td>
+      <td><label for="textfield6"></label>
+      <input class="form-control" type="text" name="textfield6" id="textfield6" value="{{ data.qualification }}" required/></td>
+    </tr>
+{#    <tr>#}
+{#      <td>Proof</td>#}
+{#      <td>#}
+{#          <a href="{{ data.proof }}">View</a>#}
+{#          <input class="form-control" type="file" name="imageField2" id="imageField2"   /></td>#}
+{#    </tr>#}
+    <tr>
+      <td>Place</td>
+      <td><label for="textfield2"></label>
+      <input class="form-control" type="text" name="textfield2" id="textfield2" value="{{ data.place }}" required/></td>
+    </tr>
+    <tr>
+      <td>Post</td>
+      <td><label for="textfield7"></label>
+      <input class="form-control" type="text" name="textfield7" id="textfield7" value="{{ data.post }}" required/></td>
+    </tr>
+    <tr>
+      <td>Pin</td>
+      <td><label for="textfield8"></label>
+      <input class="form-control" type="text" name="textfield8" id="textfield8" value="{{ data.pin }}" required/></td>
+    </tr>
+    <tr>
+      <td>District</td>
+        <td><select class="form-control" name="textfield9">
+          <option value="Thiruvananthapuram"{% if data.district == "Thiruvananthapuram" %}selected{% endif %} >Thiruvanathapuram</option>
+          <option value="Kollam"{% if data.district == "Kollam" %}selected{% endif %}>Kollam</option>
+          <option value="Pathanamthitta"{% if data.district == "Pathanamthitta" %}selected{% endif %}>Pathanamthitta</option>
+          <option value="Alappuzha"{% if data.district == "Alappuzha" %}selected{% endif %}>Alappuzha</option>
+            <option value="Kottayam"{% if data.district == "Kottayam" %}selected{% endif %}>Kottayam</option>
+          <option value="Idukki"{% if data.district == "Idukki" %}selected{% endif %}>Idukki</option>
+          <option value="Ernakulam"{% if data.district == "Ernakulam" %}selected{% endif %}>Ernakulam</option>
+          <option value="Thrissur"{% if data.district == "Thrissur" %}selected{% endif %}>Thrissur</option>
+          <option value="Palakkad"{% if data.district == "Palakkad" %}selected{% endif %}>Palakkad</option>
+          <option value="Malappuram"{% if data.district == "Malappuram" %}selected{% endif %}>Malappuram</option>
+          <option value="Kozhikkod"{% if data.district == "Kozhikkod" %}selected{% endif %}>Kozhikkod</option>
+          <option value="Wayanad"{% if data.district == "Wayanad" %}selected{% endif %}>Wayanad</option>
+          <option value="Kannur"{% if data.district == "Kannur" %}selected{% endif %}>Kannur</option>
+          <option value="Kasargod"{% if data.district == "Kasargod" %}selected{% endif %}>Kasargod</option>
+        </select></td>
+{#      <input class="form-control" type="text" name="textfield9" id="textfield9" value="{{ data.distric }}" required/></td>#}
+    </tr>
+    <tr>
+      <td>State</td>
+       <td><select class="form-control" name="textfield10">
+        <option value="Kerala"{% if data.state == "Kerala" %}selected{% endif %}>Kerala</option>
+          <option value="Tamilnadu"{% if data.state == "Tamilnadu" %}selected{% endif %}>Tamilnadu</option>
+          <option value="Maharashtra"{% if data.state == "Maharashtra" %}selected{% endif %}>Maharashtra</option>
+          <option value="Goa"{% if data.state == "Goa" %}selected{% endif %}>Goa</option>
+          <option value="Andrapradesh"{% if data.state == "Andrapradesh" %}selected{% endif %}>Andra pradesh</option>
+          <option value="Telungana"{% if data.state == "Telungana" %}selected{% endif %}>Telungana</option>
+          <option value="Madhyapradesh"{% if data.state == "Madhyapradesh" %}selected{% endif %}>Madhya pradesh</option>
+          <option value="Gujarat"{% if data.state == "Gujarat" %}selected{% endif %}>Kerala>Gujarat</option>
+          <option value="Rajasthan"{% if data.state == "Rajasthan" %}selected{% endif %}>Rajasthan</option>
+          <option value="Orissa"{% if data.state == "Orissa" %}selected{% endif %}>Orissa</option>
+          <option value="chhattisgarh"{% if data.state == "chhattisgarh" %}selected{% endif %}>chhattisgarh</option>
+          <option value="Jharkhand"{% if data.state == "Jharkhand" %}selected{% endif %}>Jharkhand</option>
+          <option value="West Bengal"{% if data.state == "West Bengal" %}selected{% endif %}>West Bengal</option>
+          <option value="Uttar Pradesh"{% if data.state == "Uttar Pradesh" %}selected{% endif %}>Uttar Pradesh</option>
+          <option value="Bihar"{% if data.state == "Bihar" %}selected{% endif %}>Bihar</option>
+          <option value="Sikkim"{% if data.state == "Sikkim" %}selected{% endif %}>Sikkim</option>
+          <option value="Meghalaya"{% if data.state == "Meghalaya" %}selected{% endif %}>Meghalaya</option>
+          <option value="Tripura"{% if data.state == "Tripura" %}selected{% endif %}>Tripura</option>
+          <option value="Assam"{% if data.state == "Assam" %}selected{% endif %}>Assam</option>
+          <option value="Arunachal Pradesh"{% if data.state == "Arunachal Pradesh" %}selected{% endif %}>Arunachal Pradesh</option>
+          <option value="Nagaland"{% if data.state == "Nagaland" %}selected{% endif %}>Nagaland</option>
+          <option value="Manipur"{% if data.state == "Manipur" %}selected{% endif %}>Manipur</option>
+          <option value="Mizoram"{% if data.state == "Mizoram" %}selected{% endif %}>Mizoram</option>
+          <option value="Uttarakhand"{% if data.state == "Uttarakhand" %}selected{% endif %}>Uttarakhand</option>
+          <option value="Delhi"{% if data.state == "Delhi" %}selected{% endif %}>Delhi</option>
+          <option value="Punjab"{% if data.state == "Punjab" %}selected{% endif %}>Punjab</option>
+          <option value="Hariyana"{% if data.state == "Hariyana" %}selected{% endif %}>Hariyana</option>
+          <option value="Himachal Pradesh"{% if data.state == "Himachal Pradesh" %}selected{% endif %}>Himachal Pradesh</option>
+          <option value="Karanataka"{% if data.state == "Karanataka" %}selected{% endif %}>Karanataka</option>
+          <option value="Jammu&Kashmir"{% if data.state == "Jammu&Kashmir" %}selected{% endif %}>Jammu&Kashmir</option>
+        </select></td>
+{#      <input class="form-control" type="text" name="textfield10" id="textfield10" value="{{ data.state }}" required/></td>#}
+    </tr>
+       <tr>
+      <td>Proof</td>
+      <td>
+          <a href="{{ data.proof }}">View</a>
+          <input class="form-control" type="file" name="imageField2" id="imageField2"   /></td>
+    </tr>
+       <tr>
+      <td>Photo</td>
+      <td><img src="{{ data.photo }}"height="100" width="100">
+      <input class="form-control" type="file" name="imagefield"></td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><input type="submit" name="button" id="button" class="btn btn-outline-success" value="Edit" required/></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}
+</html>

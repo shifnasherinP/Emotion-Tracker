@@ -1,0 +1,33 @@
+{% extends 'psychiatrist/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="/myapp/psyviewemotion_post/#book">
+    {% csrf_token %}
+    <table class="pull-left">
+    <tr>
+
+        <td>  <input type="text" name="search" class="form-control" required id="textfield" placeholder="Studentname" /></td>
+      <td><input type="submit" name="button" id="button" value="search" class="btn btn-success" /></td>
+    </tr>
+  </table>
+<br>
+    <table class="table table-bordered">
+    <tr>
+      <td>SL</td>
+      <td>Student</td>
+      <td>Date</td>
+      <td>Emotion</td>
+{#      <td>Action</td>#}
+    </tr>
+        {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.PARENT.studentname }}</td>
+      <td>{{ i.date }}</td>
+      <td>{{ i.emotion }}</td>
+{#      <td><a href="#" class="btn btn-success">Edit</a>#}
+{#      <a href="#" class="btn btn-danger">Delete</a></td>#}
+    </tr>
+        {% endfor %}
+  </table>
+</form>
+{% endblock %}

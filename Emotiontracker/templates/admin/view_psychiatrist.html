@@ -1,0 +1,63 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+{% extends 'admin/index.html' %}
+{% block body %}
+<body>
+<div style="overflow-x: scroll;overflow-y: hidden;">
+
+<form id="form1" name="form1" method="post" action="/myapp/viewpsychiatrist_post/">
+{% csrf_token %}
+   <table class="pull-left">
+  <tr>
+    <td><label for="textfield"></label>
+      <input class="form-control" type="text" name="textfield" id="textfield" /></td>
+    <td><input type="submit" name="button" class="btn btn-success" id="button" value="search" /></td>
+  </tr>
+</table>
+
+  <table class="table table-bordered">
+<tr style="background-color:#0568C1">
+    <th>Sl No</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Gender</th>
+      <th>Place</th>
+      <th>Post</th>
+      <th>Pin</th>
+      <th>District</th>
+      <th>State</th>
+      <th>Qualification</th>
+      <th>Proof</th>
+      <th>Photo</th>
+      <th>Action</th>
+    <tr/>
+      {% for f in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ f.name }}</td>
+      <td>{{ f.email }}</td>
+      <td>{{ f.phone }}</td>
+      <td>{{ f.gender }}</td>
+      <td>{{ f.place }}</td>
+      <td>{{ f.post }}</td>
+      <td>{{ f.pin }}</td>
+      <td>{{ f.district }}</td>
+      <td>{{ f.state }}</td>
+      <td>{{ f.qualification }}</td>
+      <td><a href="{{ f.proof }}">View</a> </td>
+      <td><img src="{{ f.photo }}" height="100" width="100"> </td>
+      <td><a href="/myapp/editpsychiatrist/{{ f.id }}#abc" ><p class="fa fa-edit"></p></a><br>
+      <a href="/myapp/deletepsychiatrist/{{ f.LOGIN.id }}#abc"><p class="fa fa-trash"></p></a></td>
+    </tr>
+      {% endfor %}
+  </table>
+</form>
+</div>
+</body>
+{% endblock %}
+</html>

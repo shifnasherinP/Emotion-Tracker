@@ -1,0 +1,63 @@
+{% extends 'psychiatrist/index.html' %}
+{% block body %}
+<form id="form1" name="form1" method="post" action="">
+    <table class="table table-bordered">
+
+
+            <tr>
+
+    </tr>
+
+    <tr>
+
+      <td  colspan="2"><label><img src="{{ data.photo }}" height="10%" width="10%"></label><br>
+          <b>Name : </b>{{ data.name }}</td>
+    </tr>
+    <tr>
+      <td>Email</td>
+      <td>{{ data.email}}</td>
+    </tr>
+    <tr>
+      <td>Phone</td>
+      <td>{{ data.phone }}</td>
+    </tr>
+    <tr>
+      <td>Gender</td>
+      <td>{{ data.gender }}</td>
+    </tr>
+    <tr>
+      <td>Place</td>
+      <td>{{ data.place }}</td>
+    </tr>
+    <tr>
+      <td>Post</td>
+      <td>{{ data.post }}</td>
+    </tr>
+    <tr>
+      <td>Pin</td>
+      <td>{{ data.pin }}</td>
+    </tr>
+    <tr>
+      <td>District</td>
+      <td>{{ data.district }}</td>
+    </tr>
+    <tr>
+      <td>State</td>
+      <td>{{ data.state }}</td>
+    </tr>
+    <tr>
+      <td>Proof</td>
+      <td><a href="{{ data.proof }}"class="btn btn-info">View</a></td>
+    </tr>
+
+    <tr>
+      <td>Qualification</td>
+      <td>{{ data.qualification }}</td>
+    </tr>
+    <tr>
+      <td>&nbsp;</td>
+      <td><a href="/myapp/editviewprofile/#book" class="btn btn-success">Edit</a></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}
